@@ -61,6 +61,7 @@ mod static_check_arc_of_non_send_nor_sync_is_not_send_nor_sync {
     assert_not_impl_any!(SharedPointer<Rc<i32>, ArcK>: Sync);
 }
 
+#[no_mangle]
 #[test]
 fn test_as_ptr() {
     let x = SharedPointer::<&'static str, RcK>::new("hello");
@@ -71,6 +72,7 @@ fn test_as_ptr() {
     assert_eq!(unsafe { *x_ptr }, "hello");
 }
 
+#[no_mangle]
 #[test]
 fn test_deref() {
     let ptr_42: SharedPointer<i32, RcK> = SharedPointer::new(42);
@@ -87,6 +89,7 @@ fn test_deref() {
     assert_eq!(ptr_box_dyn_hello.as_ref().to_string(), "hello");
 }
 
+#[no_mangle]
 #[test]
 fn test_try_unwrap() {
     let ptr: SharedPointer<_, RcK> = SharedPointer::new(42);
@@ -103,8 +106,9 @@ fn test_try_unwrap() {
     assert_eq!(*ptr_clone, 42);
 }
 
+#[no_mangle]
 #[test]
-fn test_get_mut() {
+fn test_get_mut_1_1() {
     let mut ptr: SharedPointer<_, RcK> = SharedPointer::new(42);
 
     assert_eq!(*ptr, 42);
@@ -125,8 +129,9 @@ fn test_get_mut() {
     assert_eq!(*ptr_clone, 44);
 }
 
+#[no_mangle]
 #[test]
-fn test_strong_count() {
+fn test_strong_count_1() {
     let ptr: SharedPointer<_, RcK> = SharedPointer::new(42);
 
     assert_eq!(SharedPointer::strong_count(&ptr), 1);
@@ -141,8 +146,9 @@ fn test_strong_count() {
     assert_eq!(SharedPointer::strong_count(&ptr_clone), 1);
 }
 
+#[no_mangle]
 #[test]
-fn test_ptr_eq() {
+fn test_ptr_eq_1() {
     let ptr: SharedPointer<_, RcK> = SharedPointer::new(42);
     let ptr_same_content: SharedPointer<_, RcK> = SharedPointer::new(42);
     let ptr_clone: SharedPointer<_, _> = SharedPointer::clone(&ptr);
@@ -152,6 +158,7 @@ fn test_ptr_eq() {
     assert!(SharedPointer::ptr_eq(&ptr, &ptr_clone));
 }
 
+#[no_mangle]
 #[test]
 fn test_make_mut() {
     let mut ptr: SharedPointer<_, RcK> = SharedPointer::new(42);
@@ -182,8 +189,9 @@ fn test_make_mut() {
     assert_eq!(*ptr_clone, 44);
 }
 
+#[no_mangle]
 #[test]
-fn test_clone() {
+fn test_clone_1() {
     let ptr: SharedPointer<_, RcK> = SharedPointer::new(Cell::new(42));
     let ptr_clone = SharedPointer::clone(&ptr);
 
@@ -208,6 +216,7 @@ fn hash<T: Hash, P: SharedPointerKind>(pointer: &SharedPointer<T, P>) -> u64 {
     hasher.finish()
 }
 
+#[no_mangle]
 #[test]
 fn test_hash() {
     let ptr_42: SharedPointer<_, RcK> = SharedPointer::new(42);
@@ -217,6 +226,7 @@ fn test_hash() {
     assert_eq!(hash(&ptr_hello), hash(&SharedPointer::<_, RcK>::new("hello")));
 }
 
+#[no_mangle]
 #[test]
 fn test_hash_pointer_kind_consistent() {
     let ptr_hello_rc: SharedPointer<_, RcK> = SharedPointer::new("hello");
@@ -226,6 +236,7 @@ fn test_hash_pointer_kind_consistent() {
 }
 
 #[allow(clippy::nonminimal_bool)]
+#[no_mangle]
 #[test]
 fn test_eq() {
     let ptr_22: SharedPointer<_, RcK> = SharedPointer::new(22);
@@ -248,8 +259,9 @@ fn test_eq() {
 
 #[allow(clippy::cognitive_complexity)]
 #[allow(clippy::nonminimal_bool)]
+#[no_mangle]
 #[test]
-fn test_ord() {
+fn test_ord_1_1() {
     let ptr_22: SharedPointer<_, RcK> = SharedPointer::new(22);
     let ptr_42: SharedPointer<_, RcK> = SharedPointer::new(42);
 
@@ -294,13 +306,15 @@ fn test_ord() {
     assert!(!(ptr_22 >= ptr_42));
 }
 
+#[no_mangle]
 #[test]
-fn test_default() {
+fn test_default_1_1_1_1() {
     let ptr: SharedPointer<i32, RcK> = SharedPointer::default();
 
     assert_eq!(*ptr, 0);
 }
 
+#[no_mangle]
 #[test]
 fn test_from_box_t() {
     let ptr: SharedPointer<i32, RcK> = SharedPointer::from(Box::new(42));
@@ -308,6 +322,7 @@ fn test_from_box_t() {
     assert_eq!(*ptr, 42);
 }
 
+#[no_mangle]
 #[test]
 fn test_from_t() {
     let ptr: SharedPointer<i32, RcK> = SharedPointer::from(42);
@@ -315,14 +330,16 @@ fn test_from_t() {
     assert_eq!(*ptr, 42);
 }
 
+#[no_mangle]
 #[test]
-fn test_debug() {
+fn test_debug_1_1() {
     let ptr: SharedPointer<_, RcK> = SharedPointer::new([1, 2, 3]);
 
     assert_eq!(format!("{ptr:?}"), "[1, 2, 3]");
 }
 
 #[cfg(not(miri))] // Miri doesn't like this one.
+#[no_mangle]
 #[test]
 fn test_fmt_pointer() {
     let ptr: SharedPointer<_, RcK> = SharedPointer::new(314);
@@ -330,6 +347,7 @@ fn test_fmt_pointer() {
     assert_eq!(format!("{ptr:p}"), format!("{:p}", ptr.deref() as *const i32));
 }
 
+#[no_mangle]
 #[test]
 fn test_display() {
     let ptr: SharedPointer<_, RcK> = SharedPointer::new("hello");
@@ -338,8 +356,9 @@ fn test_display() {
 }
 
 #[cfg(feature = "serde")]
+#[no_mangle]
 #[test]
-fn test_serde() {
+fn test_serde_1_1_1_1() {
     use bincode::{deserialize, serialize};
     let ptr: SharedPointer<_, RcK> = SharedPointer::new("hello");
     let encoded = serialize(&ptr).unwrap();

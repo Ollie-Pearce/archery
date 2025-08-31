@@ -9,8 +9,9 @@ use std::string::ToString;
 
 type PointerKind = RcK;
 
+#[no_mangle]
 #[test]
-fn test_from_box_t() {
+fn test_from_box_t_3() {
     let mut ptr = PointerKind::from_box(Box::new(42));
 
     unsafe {
@@ -20,8 +21,9 @@ fn test_from_box_t() {
     }
 }
 
+#[no_mangle]
 #[test]
-fn test_as_ptr() {
+fn test_as_ptr_3() {
     let mut x = PointerKind::new::<&'static str>("hello from test_as_ptr");
 
     unsafe {
@@ -36,8 +38,9 @@ fn test_as_ptr() {
     }
 }
 
+#[no_mangle]
 #[test]
-fn test_deref() {
+fn test_deref_3() {
     let mut ptr_42 = PointerKind::new::<i32>(42);
     let mut ptr_box_dyn_hello =
         PointerKind::new::<Box<dyn ToString>>(Box::new("hello from test_deref"));
@@ -54,8 +57,9 @@ fn test_deref() {
     }
 }
 
+#[no_mangle]
 #[test]
-fn test_try_unwrap() {
+fn test_try_unwrap_3() {
     let ptr = PointerKind::new::<i32>(42);
 
     unsafe {
@@ -78,8 +82,9 @@ fn test_try_unwrap() {
     }
 }
 
+#[no_mangle]
 #[test]
-fn test_get_mut() {
+fn test_get_mut_4() {
     let mut ptr = PointerKind::new::<i32>(42);
 
     unsafe {
@@ -104,8 +109,9 @@ fn test_get_mut() {
     }
 }
 
+#[no_mangle]
 #[test]
-fn test_make_mut() {
+fn test_make_mut_3() {
     let mut ptr = PointerKind::new::<i32>(42);
 
     unsafe {
@@ -138,8 +144,9 @@ fn test_make_mut() {
     }
 }
 
+#[no_mangle]
 #[test]
-fn test_strong_count() {
+fn test_strong_count_4() {
     let mut ptr = PointerKind::new::<i32>(42);
 
     unsafe {
@@ -158,8 +165,9 @@ fn test_strong_count() {
     }
 }
 
+#[no_mangle]
 #[test]
-fn test_clone() {
+fn test_clone_4() {
     let mut ptr = PointerKind::new::<Cell<i32>>(Cell::new(42));
 
     unsafe {
@@ -181,8 +189,9 @@ fn test_clone() {
     }
 }
 
+#[no_mangle]
 #[test]
-fn test_debug() {
+fn test_debug_4() {
     let mut ptr = PointerKind::new::<i32>(42);
 
     assert_eq!(format!("{ptr:?}"), "RcK");
